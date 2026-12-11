@@ -297,10 +297,14 @@ class GamesFragment : Fragment() {
     private fun setAdapter(games: List<Game>) {
         val preferences = PreferenceManager.getDefaultSharedPreferences(CitraApplication.appContext)
         if (preferences.getBoolean(CitraSettings.PREF_SHOW_HOME_APPS, false)) {
-            (binding.gridGames.adapter as GameAdapter).submitList(games)
+            (binding.gridGames.adapter as GameAdapter).submitList(games) {
+                binding.gridGames.scheduleLayoutAnimation()
+            }
         } else {
             val filteredList = games.filter { !it.isSystemTitle }
-            (binding.gridGames.adapter as GameAdapter).submitList(filteredList)
+            (binding.gridGames.adapter as GameAdapter).submitList(filteredList) {
+                binding.gridGames.scheduleLayoutAnimation()
+            }
         }
     }
 

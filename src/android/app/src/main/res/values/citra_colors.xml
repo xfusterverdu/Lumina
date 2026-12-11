@@ -2,26 +2,26 @@
 <resources>
 
     <!-- Blue Theme Colors -->
-    <color name="citra_primary_blue">#154FE2</color>
-    <color name="citra_primaryContainer_blue">#DCE1FF</color>
-    <color name="citra_onPrimaryContainer_blue">#001551</color>
-    <color name="citra_secondary_blue">#595D72</color>
-    <color name="citra_secondaryContainer_blue">#DEE1F9</color>
-    <color name="citra_onSecondaryContainer_blue">#161B2C</color>
-    <color name="citra_tertiary_blue">#75546F</color>
-    <color name="citra_tertiaryContainer_blue">#FFD7F5</color>
-    <color name="citra_onTertiaryContainer_blue">#2C1229</color>
-    <color name="citra_background_blue">#FEFBFF</color>
-    <color name="citra_onBackground_blue">#1B1B1F</color>
-    <color name="citra_surface_blue">#FEFBFF</color>
-    <color name="citra_onSurface_blue">#1B1B1F</color>
-    <color name="citra_surfaceVariant_blue">#E2E1EC</color>
-    <color name="citra_onSurfaceVariant_blue">#45464F</color>
-    <color name="citra_outline_blue">#767680</color>
-    <color name="citra_inverseOnSurface_blue">#F2F0F4</color>
-    <color name="citra_inverseSurface_blue">#303034</color>
-    <color name="citra_inversePrimary_blue">#B7C4FF</color>
-    <color name="citra_surfaceTint_blue">#154FE2</color>
+    <color name="citra_primary_blue">#6C4DFF</color>
+    <color name="citra_primaryContainer_blue">#E4DEFF</color>
+    <color name="citra_onPrimaryContainer_blue">#1B0067</color>
+    <color name="citra_secondary_blue">#00B8D9</color>
+    <color name="citra_secondaryContainer_blue">#C8F3FF</color>
+    <color name="citra_onSecondaryContainer_blue">#001F27</color>
+    <color name="citra_tertiary_blue">#FF4D8D</color>
+    <color name="citra_tertiaryContainer_blue">#FFD9E5</color>
+    <color name="citra_onTertiaryContainer_blue">#3E001D</color>
+    <color name="citra_background_blue">#F7F5FF</color>
+    <color name="citra_onBackground_blue">#15131F</color>
+    <color name="citra_surface_blue">#F7F5FF</color>
+    <color name="citra_onSurface_blue">#15131F</color>
+    <color name="citra_surfaceVariant_blue">#E6E1F3</color>
+    <color name="citra_onSurfaceVariant_blue">#48445A</color>
+    <color name="citra_outline_blue">#78748C</color>
+    <color name="citra_inverseOnSurface_blue">#F3F0FF</color>
+    <color name="citra_inverseSurface_blue">#2A2738</color>
+    <color name="citra_inversePrimary_blue">#C9BEFF</color>
+    <color name="citra_surfaceTint_blue">#6C4DFF</color>
 
     <!-- Red Theme Colors -->
     <color name="citra_primary_red">#E21515</color>

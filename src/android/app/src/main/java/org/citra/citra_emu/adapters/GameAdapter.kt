@@ -12,7 +12,11 @@ import android.content.pm.ShortcutManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.drawable.BitmapDrawable
+import android.graphics.RenderEffect
+import android.graphics.Shader
 import android.graphics.drawable.Icon
+import android.os.Build
+import android.view.MotionEvent
 import android.net.Uri
 import android.os.SystemClock
 import android.text.TextUtils
@@ -227,12 +231,26 @@ class GameAdapter(
                     View.VISIBLE
                 }
 
-            binding.cardContents.setBackgroundColor(
-                MaterialColors.getColor(
-                    binding.cardContents,
-                    R.attr.colorSurface
+            // Blurred banner backdrop built from the game art
+            binding.imageGameBanner.scaleType = ImageView.ScaleType.CENTER_CROP
+            GameIconUtils.loadGameIcon(activity, game, binding.imageGameBanner)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                binding.imageGameBanner.setRenderEffect(
+                    RenderEffect.createBlurEffect(28f, 28f, Shader.TileMode.CLAMP)
                 )
-            )
+            }
+
+            // Fluid press feedback: the card sinks slightly while touched
+            binding.cardGame.setOnTouchListener { v, event ->
+                when (event.actionMasked) {
+                    MotionEvent.ACTION_DOWN -> v.animate().scaleX(0.97f).scaleY(0.97f)
+                        .setDuration(120).start()
+                    MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> v.animate()
+                        .scaleX(1f).scaleY(1f).setDuration(220)
+                        .setInterpolator(android.view.animation.OvershootInterpolator(2f)).start()
+                }
+                false
+            }
 
             binding.textGameTitle.postDelayed(
                 {

@@ -856,7 +856,7 @@ void QtConfig::ReadUIValues() {
 
     if (global) {
         UISettings::values.theme =
-            ReadSetting(Settings::QKeys::theme, QString::fromUtf8(UISettings::themes[0].second))
+            ReadSetting(Settings::QKeys::theme, QStringLiteral("lumina"))
                 .toString();
 #ifdef USE_DISCORD_PRESENCE
         ReadBasicSetting(UISettings::values.enable_discord_presence);
@@ -1400,7 +1400,7 @@ void QtConfig::SaveUIValues() {
 
     if (global) {
         WriteSetting(Settings::QKeys::theme, UISettings::values.theme,
-                     QString::fromUtf8(UISettings::themes[0].second));
+                     QStringLiteral("lumina"));
 #ifdef USE_DISCORD_PRESENCE
         WriteBasicSetting(UISettings::values.enable_discord_presence);
 #endif

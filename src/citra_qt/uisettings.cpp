@@ -8,6 +8,7 @@ namespace UISettings {
 
 const Themes themes{{
     {"System", "default"},
+    {"Lumina (Dark Neon)", "lumina"},
     {"System With Colorful Icons", "colorful"},
     {"Dark", "qdarkstyle"},
     {"Dark Colorful", "colorful_dark"},

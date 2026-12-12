@@ -1493,7 +1493,7 @@ GMainWindow::GMainWindow(Core::System& system_)
         }
 
         if (args[i] == QStringLiteral("--version") || args[i] == QStringLiteral("-v")) {
-            const std::string version_string = std::string("Azahar ") + Common::g_build_fullname;
+            const std::string version_string = std::string("Lumina ") + Common::g_build_fullname;
             ShowCommandOutput("Version", version_string);
             exit(0);
         }
@@ -3765,9 +3765,9 @@ void GMainWindow::OnMenuRevertEncryptionRemoval() {
 	int res = HW::UniqueData::RevertEncryptionRemoval();
 	
 	if(res == 0)
-		QMessageBox::information(this, tr("AzaharPlus"), tr("Nothing to revert"));
+		QMessageBox::information(this, tr("Lumina"), tr("Nothing to revert"));
 	else
-		QMessageBox::information(this, tr("AzaharPlus"), tr("%1 file(s) successfully reverted").arg(res));
+		QMessageBox::information(this, tr("Lumina"), tr("%1 file(s) successfully reverted").arg(res));
 	
 	game_list->SetDirectoryWatcherEnabled(true);
 }
@@ -3777,7 +3777,7 @@ void GMainWindow::OnMenuRemoveAzaharEncryption() {
 	
 	if(paths.size() == 0)
 	{
-		QMessageBox::information(this, tr("AzaharPlus"), tr("Nothing to decrypt"));
+		QMessageBox::information(this, tr("Lumina"), tr("Nothing to decrypt"));
 		return;
 	}
 	
@@ -3801,7 +3801,7 @@ void GMainWindow::OnMenuRemoveAzaharEncryption() {
 	
 	progress.setValue((int)paths.size());
 	
-	QMessageBox::information(this, tr("AzaharPlus"), tr("%1 file(s) succesfully decrypted\n%2 file(s) file system errors\n%3 file(s) unable to be decrypted").arg(results[0]).arg(results[1]).arg(results[2]));
+	QMessageBox::information(this, tr("Lumina"), tr("%1 file(s) succesfully decrypted\n%2 file(s) file system errors\n%3 file(s) unable to be decrypted").arg(results[0]).arg(results[1]).arg(results[2]));
 
 	game_list->SetDirectoryWatcherEnabled(true);
 }
@@ -3837,9 +3837,9 @@ void GMainWindow::OnDownloadSystemFilesMenu(u32 region) {
     future_watcher.waitForFinished();
 
     if (failed) {
-        QMessageBox::critical(this, tr("AzaharPlus"), tr("Downloading system files failed."));
+        QMessageBox::critical(this, tr("Lumina"), tr("Downloading system files failed."));
     } else if (!future_watcher.isCanceled()) {
-        QMessageBox::information(this, tr("AzaharPlus"), tr("Successfully downloaded system files."));
+        QMessageBox::information(this, tr("Lumina"), tr("Successfully downloaded system files."));
     }
 	
 	game_list->SetDirectoryWatcherEnabled(true);
@@ -5936,9 +5936,12 @@ void GMainWindow::UpdateUITheme(bool applyStyleSheet) {
             LOG_ERROR(Frontend, "Unable to set style, stylesheet file not found");
         }
 
-        const QString current_theme_path = icons_base_path + current_theme;
+        const QString icon_theme = current_theme == QStringLiteral("lumina")
+                                       ? QStringLiteral("qdarkstyle_midnight_blue")
+                                       : current_theme;
+        const QString current_theme_path = icons_base_path + icon_theme;
         theme_paths.append({default_theme_path, current_theme_path});
-        QIcon::setThemeName(current_theme);
+        QIcon::setThemeName(icon_theme);
     }
 
     QIcon::setThemeSearchPaths(theme_paths);
@@ -6093,12 +6096,12 @@ void GMainWindow::UpdateWindowTitle() {
     const QString full_name = QString::fromUtf8(Common::g_build_fullname);
 
     if (game_title.isEmpty()) {
-        setWindowTitle(QStringLiteral("Azahar %1").arg(full_name));
+        setWindowTitle(QStringLiteral("Lumina %1").arg(full_name));
     } else {
-        setWindowTitle(QStringLiteral("Azahar %1 | %2").arg(full_name, game_title));
+        setWindowTitle(QStringLiteral("Lumina %1 | %2").arg(full_name, game_title));
         render_window->setWindowTitle(
-            QStringLiteral("Azahar %1 | %2 | %3").arg(full_name, game_title, tr("Primary Window")));
-        secondary_window->setWindowTitle(QStringLiteral("Azahar %1 | %2 | %3")
+            QStringLiteral("Lumina %1 | %2 | %3").arg(full_name, game_title, tr("Primary Window")));
+        secondary_window->setWindowTitle(QStringLiteral("Lumina %1 | %2 | %3")
                                              .arg(full_name, game_title, tr("Secondary Window")));
     }
 }
@@ -6290,6 +6293,7 @@ int LaunchQtFrontend(int argc, char* argv[]) {
     Q_INIT_RESOURCE(theme_colorful_dark);
     Q_INIT_RESOURCE(theme_colorful_midnight_blue);
     Q_INIT_RESOURCE(theme_default);
+    Q_INIT_RESOURCE(theme_lumina);
     Q_INIT_RESOURCE(theme_qdarkstyle);
     Q_INIT_RESOURCE(theme_qdarkstyle_midnight_blue);
 #ifdef ENABLE_QT_TRANSLATION

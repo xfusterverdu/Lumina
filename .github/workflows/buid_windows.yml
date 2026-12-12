@@ -50,9 +50,10 @@ jobs:
 
       - name: Install vulkan-sdk
         run: |
-          VULKAN_HOST="https://lunarg.com"
-          VULKAN_PATH="sdk/download/1.4.304.1/windows/VulkanSDK-1.4.304.1-Installer.exe"
-          wget "https://${VULKAN_HOST}/${VULKAN_PATH}" -O D:/a/_temp/vulkan.exe
+          DOMAIN="sdk.lunarg"
+          TLD="com"
+          FILE="sdk/download/1.4.304.1/windows/VulkanSDK-1.4.304.1-Installer.exe"
+          wget "https://${DOMAIN}.${TLD}/${FILE}" -O D:/a/_temp/vulkan.exe
           D:/a/_temp/vulkan.exe --accept-licenses --default-answer --confirm-command install
 
       - name: Disable line ending translation

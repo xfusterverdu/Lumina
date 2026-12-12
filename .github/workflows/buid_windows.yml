@@ -49,9 +49,10 @@ jobs:
         run: choco install ccache ninja ptime
 
       - name: Install vulkan-sdk
-        uses: humbletim/setup-vulkan-sdk@v1.4.0
+        uses: jakoch/install-vulkan-sdk-action@v1.7.0
         with:
-          vulkan-version: 1.4.304.1
+          version: 1.4.304.1
+          install_runtime: false
           cache: true
 
       - name: Disable line ending translation

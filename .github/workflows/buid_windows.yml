@@ -46,20 +46,15 @@ jobs:
           }
 
       - name: Install extra tools
-        run: choco install ccache ninja ptime
-
-      - name: Install vulkan-sdk
-        uses: jakoch/install-vulkan-sdk-action@v1.7.0
-        with:
-          vulkan_version: 1.4.304.1
-          install_runtime: false
-          cache: true
+        run: choco install -y ccache ninja ptime
 
       - name: Disable line ending translation
         run: git config --global core.autocrlf input
 
       - name: Build
-        run: ./.ci/windows.sh
+        run: |
+          rm -rf build
+          ./.ci/windows.sh
 
       - name: Pack
         run: ./.ci/pack.sh

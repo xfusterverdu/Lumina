@@ -68,7 +68,7 @@ jobs:
 
       - name: Install ZLIB via vcpkg
         run: |
-          "$VCPKG_INSTALLATION_ROOT/vcpkg.exe" install zlib:x64-windows-static
+          vcpkg install zlib:x64-windows-static
 
       - name: Disable line ending translation
         run: git config --global core.autocrlf input
@@ -76,9 +76,11 @@ jobs:
       - name: Build
         run: |
           rm -rf build
-          VCPKG_INC="$(cygpath -m "$VCPKG_INSTALLATION_ROOT/installed/x64-windows-static/include")"
-          VCPKG_LIB="$(cygpath -m "$VCPKG_INSTALLATION_ROOT/installed/x64-windows-static/lib/zlib.lib")"
-          sed -i "s|cmake |cmake -DENABLE_FFMPEG=OFF -DUSE_SYSTEM_LIBS=OFF -DZLIB_INCLUDE_DIR=$VCPKG_INC -DZLIB_LIBRARY=$VCPKG_LIB |g" ./.ci/windows.sh
+          ZLIB_INC="$(cygpath -m "$(find /c/vcpkg/installed -name "zlib.h" | head -n 1 | xargs dirname)")"
+          ZLIB_LIB="$(cygpath -m "$(find /c/vcpkg/installed -path "*/lib/*.lib" | grep -iE "zlib|zs\.lib" | head -n 1)")"
+          echo "Found ZLIB_INC=$ZLIB_INC"
+          echo "Found ZLIB_LIB=$ZLIB_LIB"
+          sed -i "s|cmake |cmake -DENABLE_FFMPEG=OFF -DUSE_SYSTEM_LIBS=OFF -DZLIB_INCLUDE_DIR=$ZLIB_INC -DZLIB_LIBRARY=$ZLIB_LIB |g" ./.ci/windows.sh
           ./.ci/windows.sh
 
       - name: Pack

@@ -66,13 +66,19 @@ jobs:
           modules: 'qtmultimedia qtimageformats'
           setup-python: 'false'
 
+      - name: Install ZLIB via vcpkg
+        run: |
+          "$VCPKG_INSTALLATION_ROOT/vcpkg.exe" install zlib:x64-windows-static
+
       - name: Disable line ending translation
         run: git config --global core.autocrlf input
 
       - name: Build
         run: |
           rm -rf build
-          sed -i 's/cmake /cmake -DENABLE_FFMPEG=OFF /g' ./.ci/windows.sh
+          VCPKG_INC="$(cygpath -m "$VCPKG_INSTALLATION_ROOT/installed/x64-windows-static/include")"
+          VCPKG_LIB="$(cygpath -m "$VCPKG_INSTALLATION_ROOT/installed/x64-windows-static/lib/zlib.lib")"
+          sed -i "s|cmake |cmake -DENABLE_FFMPEG=OFF -DUSE_SYSTEM_LIBS=OFF -DZLIB_INCLUDE_DIR=$VCPKG_INC -DZLIB_LIBRARY=$VCPKG_LIB |g" ./.ci/windows.sh
           ./.ci/windows.sh
 
       - name: Pack

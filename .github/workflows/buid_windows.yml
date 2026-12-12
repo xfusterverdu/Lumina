@@ -46,7 +46,7 @@ jobs:
           }
 
       - name: Install extra tools
-        run: choco install -y ccache ninja ptime
+        run: choco install -y ccache ninja ptime pkgconfiglite
 
       - name: Disable line ending translation
         run: git config --global core.autocrlf input
@@ -54,6 +54,7 @@ jobs:
       - name: Build
         run: |
           rm -rf build
+          sed -i 's/cmake /cmake -DENABLE_FFMPEG=OFF /g' ./.ci/windows.sh
           ./.ci/windows.sh
 
       - name: Pack

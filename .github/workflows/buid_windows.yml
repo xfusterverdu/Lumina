@@ -48,6 +48,15 @@ jobs:
       - name: Install extra tools
         run: choco install -y ccache ninja ptime pkgconfiglite
 
+      - name: Install Qt6
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          host: 'windows'
+          target: 'desktop'
+          arch: 'win64_msvc2022_64'
+          modules: 'qtmultimedia qtimageformats'
+
       - name: Disable line ending translation
         run: git config --global core.autocrlf input
 

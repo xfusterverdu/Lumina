@@ -48,6 +48,11 @@ jobs:
       - name: Install extra tools
         run: choco install -y ccache ninja ptime pkgconfiglite
 
+      - name: Set up Python 3.12 for Qt installer
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Install Qt6
         uses: jurplel/install-qt-action@v4
         with:

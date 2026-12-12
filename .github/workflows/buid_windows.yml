@@ -46,15 +46,13 @@ jobs:
           }
 
       - name: Install extra tools
-        run: choco install ccache ninja ptime wget
+        run: choco install ccache ninja ptime
 
       - name: Install vulkan-sdk
-        run: |
-          DOMAIN="sdk.lunarg"
-          TLD="com"
-          FILE="sdk/download/1.4.304.1/windows/VulkanSDK-1.4.304.1-Installer.exe"
-          wget "https://${DOMAIN}.${TLD}/${FILE}" -O D:/a/_temp/vulkan.exe
-          D:/a/_temp/vulkan.exe --accept-licenses --default-answer --confirm-command install
+        uses: humbletim/setup-vulkan-sdk@v1.4.0
+        with:
+          vulkan-version: 1.4.304.1
+          cache: true
 
       - name: Disable line ending translation
         run: git config --global core.autocrlf input

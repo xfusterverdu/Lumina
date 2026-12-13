@@ -80,7 +80,8 @@ jobs:
           VCPKG_DIR="$(cygpath -u "$VCPKG_INSTALLATION_ROOT")"
           ZLIB_INC="$(cygpath -m "$(find "$VCPKG_DIR/installed" -name "zlib.h" | head -n 1 | xargs dirname)")"
           ZLIB_LIB="$(cygpath -m "$(find "$VCPKG_DIR/installed" -path "*/lib/*.lib" | grep -iE "zlib|zs\.lib" | head -n 1)")"
-          echo 'add_compile_options(/WX- /wd4456 /wd4189)' >> CMakeLists.txt
+          find src CMakeModules -type f \( -name "CMakeLists.txt" -o -name "*.cmake" \) -exec sed -i 's|/WX\b|/WX-|g' {} +
+          sed -i 's|/WX\b|/WX-|g' CMakeLists.txt
           sed -i "s|cmake |cmake -DCMAKE_C_COMPILER=cl.exe -DCMAKE_CXX_COMPILER=cl.exe -DENABLE_FFMPEG=OFF -DUSE_SYSTEM_LIBS=OFF -DZLIB_INCLUDE_DIR=$ZLIB_INC -DZLIB_LIBRARY=$ZLIB_LIB |g" ./.ci/windows.sh
           ./.ci/windows.sh
 
